@@ -35,6 +35,35 @@ chaining operations. See the [two-library example](examples/consumer.d).
 all build modes. Payload and callback capabilities determine attributes such as
 `@safe`, `nothrow` and `@nogc`; Result does not add thread synchronization.
 
+## A library boundary in practice
+
+Keep each library's error vocabulary local, then translate it where the
+application combines operations:
+
+```d
+import error_d;
+
+enum ReadError { missing, denied }
+enum ParseError { invalid }
+alias ReadResult = Result!(string, ReadError);
+alias ParseResult = Result!(int, ParseError);
+
+ReadResult readConfig() { return ReadResult.success("42"); }
+ParseResult parseNumber(string text) {
+    return text == "42" ? ParseResult.success(42) : ParseResult.failure(ParseError.invalid);
+}
+
+auto parsed = readConfig()
+    .mapError((ReadError e) => ParseError.invalid)
+    .andThen((string text) => parseNumber(text));
+
+assert(parsed.hasValue && parsed.value() == 42);
+```
+
+The producer owns its error type. `mapError` makes translation explicit;
+`andThen` then composes operations in one error domain. Use `takeValue` or
+`takeError` for exclusive or non-copyable payloads.
+
 ## Getting started
 
 Tested baselines: DMD 2.111.0 and LDC 1.42.0 on Linux x86_64.
@@ -102,3 +131,6 @@ promised. Performance depends on payload, compiler and operation; measured gains
 are not a zero-overhead guarantee.
 
 License: [BSL-1.0](LICENSE).
+
+Assisted by AI; all public APIs, safety claims, documentation and release
+decisions are reviewed and verified by the maintainer.

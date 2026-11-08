@@ -26,6 +26,20 @@ with tempfile.TemporaryDirectory(prefix='error-d-ddox-') as directory:
                      'error_d/Result.mapError.html', 'error_d/ResultState.html']:
         if not (docs / relative).is_file():
             raise RuntimeError('DDox omitted required public documentation: ' + relative)
+    # Keep the release API consumer-facing: every public operation gets its
+    # own generated page and a visible example, rather than relying only on
+    # the module-level tutorial.
+    public_operations = [
+        'state', 'hasValue', 'hasError', 'isEmpty', 'value', 'error',
+        'opAssign', 'takeValue', 'takeError', 'match', 'map', 'mapError',
+        'andThen'
+    ]
+    for name in public_operations:
+        page = docs / ('error_d/Result.' + name + '.html')
+        if not page.is_file():
+            raise RuntimeError('DDox omitted public operation: ' + name)
+        if 'Example' not in page.read_text(errors='replace'):
+            raise RuntimeError('DDox page has no consumer example: ' + name)
     if any((docs / ('error_d/' + name + '.html')).exists()
            for name in ['PlainStorage', 'Result.storage', 'Result.plainFailure', 'Result.replace']):
         raise RuntimeError('DDox exposed private storage')

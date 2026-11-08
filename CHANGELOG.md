@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-11-08
+
+- Add consumer-facing examples for every public `Result` operation in DDox.
+- Make the DDox build fail when a public operation or example is missing.
+- Add a cross-platform DMD/LDC GitHub Actions matrix for Linux, Windows and macOS.
+- Expand the README with an error-domain composition example and AI assistance disclosure.
+
 ## 0.4.0 — 2026-11-06
 
 - Fill existing trivial-storage alignment padding with the state word, reducing

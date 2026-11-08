@@ -1,0 +1,46 @@
+name: Platform and compiler matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86-64 / DMD
+            os: ubuntu-24.04
+            compiler: dmd
+          - name: Linux x86-64 / LDC
+            os: ubuntu-24.04
+            compiler: ldc
+          - name: Linux ARM64 / LDC
+            os: ubuntu-24.04-arm
+            compiler: ldc
+          - name: Windows x86-64 / DMD
+            os: windows-2025
+            compiler: dmd
+          - name: Windows x86-64 / LDC
+            os: windows-2025
+            compiler: ldc
+          - name: macOS ARM64 / LDC
+            os: macos-15
+            compiler: ldc
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.compiler }}
+      - run: dub build --compiler=${{ matrix.compiler }}
+      - run: dub test --compiler=${{ matrix.compiler }}

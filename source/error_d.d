@@ -16,6 +16,16 @@ $(LINK2 https://github.com/alex-1974/error-d/blob/main/docs/guide.md, User guide
 $(LINK2 https://github.com/alex-1974/error-d/blob/main/docs/api.md, Complete API contracts).
 The complete API also covers conditional declarations that DDox may omit.
 
+Authors: Alexander Bernardi
+Copyright: Copyright © 2026 Alexander Bernardi
+License: BSL-1.0
+Date: 2026-11-06
+
+The public contract is written for consumers: state transitions, copying,
+ownership, callback behavior and failure semantics are described on the
+generated symbol pages. Representation choices and safety-review history
+belong in source comments, ADRs and review documents.
+
 Examples:
 ---
 import error_d;
@@ -341,6 +351,7 @@ if ((is(T == void) || storable!T) && storable!E)
 
     pragma(inline, true)
     /// Inspect the active branch. A dying destructible owner reports empty.
+    /// Example: `assert(Result!(int, string).success(1).state == ResultState.success);`
     ResultState state() const @safe pure nothrow @nogc
     {
         static if (hasElaborateDestructor!Storage)
@@ -354,18 +365,22 @@ if ((is(T == void) || storable!T) && storable!E)
     }
     pragma(inline, true)
     /// True exactly for success, including void success.
+    /// Example: `assert(Result!(int, string).success(1).hasValue);`
     bool hasValue() const @safe pure nothrow @nogc { return state == ResultState.success; }
     pragma(inline, true)
     /// True exactly for domain failure.
+    /// Example: `assert(Result!(int, string).failure("bad").hasError);`
     bool hasError() const @safe pure nothrow @nogc { return state == ResultState.failure; }
     pragma(inline, true)
     /// True when neither a success nor a failure is active.
+    /// Example: `assert(Result!(int, string).init.isEmpty);`
     bool isEmpty() const @safe pure nothrow @nogc { return state == ResultState.empty; }
 
     /** Return a non-consuming success copy, preserving const indirections.
     For void success, only check the state. Aborts unless hasValue is true.
     A non-void payload must be copyable; use takeValue for exclusive ownership.
     Reference-copy payloads make this operation system-only.
+    Example: `auto r = Result!(int, string).success(7); assert(r.value() == 7);`
     */
     pragma(inline, true)
     auto value(this Self)()
@@ -390,6 +405,7 @@ if ((is(T == void) || storable!T) && storable!E)
     /** Return a non-consuming error copy, preserving const indirections.
     Aborts unless hasError is true. Requires a copyable error; use takeError
     for exclusive ownership. Reference-copy payloads require system code.
+    Example: `auto r = Result!(int, string).failure("bad"); assert(r.error() == "bad");`
     */
     auto error(this Self)()
     {
@@ -410,6 +426,7 @@ if ((is(T == void) || storable!T) && storable!E)
     The new state is committed before retired payload destruction. A destructor
     may reenter and replace this result without its update being overwritten.
     Params: rhs = Prepared replacement, copied from an lvalue or moved from a temporary.
+    Example: `auto r = Result!(int, string).success(1); r = Result!(int, string).failure("bad");`
     */
     void opAssign(Result rhs)
     {
@@ -434,6 +451,7 @@ if ((is(T == void) || storable!T) && storable!E)
     Aborts unless hasValue is true. For void success, reset to empty without
     returning a value. Only available on a mutable result; no copy is required
     for movable unqualified payloads. Qualified payloads follow their copy rules.
+    Example: `auto r = Result!(int, string).success(7); auto n = r.takeValue(); assert(r.isEmpty);`
     */
     auto takeValue()()
     {
@@ -464,6 +482,7 @@ if ((is(T == void) || storable!T) && storable!E)
     /** Transfer the domain error and leave this result empty.
     Aborts unless hasError is true. Requires a mutable result; qualified payloads
     follow their copy rules. Extraction does not promise bytewise erasure.
+    Example: `auto r = Result!(int, string).failure("bad"); auto e = r.takeError(); assert(r.isEmpty);`
     */
     auto takeError()()
     {
@@ -499,6 +518,7 @@ if ((is(T == void) || storable!T) && storable!E)
         onFailure = Called with the copied domain error.
         onEmpty = Called without arguments for the empty state.
     Returns: The selected handler result. The source is not consumed.
+    Example: `auto r = Result!(int, string).success(2); auto s = r.match((int n) => n.stringof, (string e) => e, () => "empty");`
     */
     pragma(inline, true)
     auto match(SuccessFn, FailureFn, EmptyFn, this Self)(scope SuccessFn onSuccess, scope FailureFn onFailure, scope EmptyFn onEmpty)
@@ -531,6 +551,7 @@ if ((is(T == void) || storable!T) && storable!E)
     Params: transform = Called with the copied value, or no argument for void success.
     Returns: A Result with the callback return type (possibly void) as success type.
         Its error type follows this result's copied error qualifiers.
+    Example: `auto r = Result!(int, string).success(2).map((int n) => n * 3); assert(r.value() == 6);`
     */
     pragma(inline, true)
     auto map(Fn, this Self)(scope Fn transform)
@@ -568,6 +589,7 @@ if ((is(T == void) || storable!T) && storable!E)
     /** Translate a copied error into another domain, preserving success and empty.
     Params: transform = Called with the copied error; must return a non-void error type.
     Returns: A Result using the translated error type and copied success qualifiers.
+    Example: `enum PublicError { invalid } auto r = Result!(int, string).failure("bad").mapError((string) => PublicError.invalid); assert(r.hasError);`
     */
     pragma(inline, true)
     auto mapError(Fn, this Self)(scope Fn transform)
@@ -599,6 +621,7 @@ if ((is(T == void) || storable!T) && storable!E)
     propagate without calling next. The source is not consumed.
     Params: next = Returns a Result, taking a copied value or no argument for void success.
     Returns: The callback Result type, preserving failure and empty as appropriate.
+    Example: `auto r = Result!(int, string).success(2).andThen((int n) => Result!(int, string).success(n * 3)); assert(r.value() == 6);`
     */
     pragma(inline, true)
     auto andThen(Fn, this Self)(scope Fn next)
