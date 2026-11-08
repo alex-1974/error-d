@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2026-11-08
+
+- Correct the project license from BSL-1.0 to MIT across the source, package
+  metadata, documentation and license file.
+
 ## 0.4.1 — 2026-11-08
 
 - Add consumer-facing examples for every public `Result` operation in DDox.

@@ -18,7 +18,7 @@ The complete API also covers conditional declarations that DDox may omit.
 
 Authors: Alexander Bernardi
 Copyright: Copyright © 2026 Alexander Bernardi
-License: BSL-1.0
+License: MIT
 Date: 2026-11-06
 
 The public contract is written for consumers: state transitions, copying,

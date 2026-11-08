@@ -19,7 +19,8 @@ checks deliberately remain active in release. `dub test` alone is not this suite
 
 Use the DUB package `error-d` and import module `error_d`. Until registry
 registration, use a Git checkout/path dependency; do not assume a registry entry.
-The license is BSL-1.0, selected as a permissive library license familiar in D.
+The library is released under the MIT license, consistent with the other
+libraries in this family.
 
 ## Construct and handle
 

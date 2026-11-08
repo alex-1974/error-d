@@ -130,7 +130,7 @@ Source contracts are explicit; a stable cross-version binary ABI is not
 promised. Performance depends on payload, compiler and operation; measured gains
 are not a zero-overhead guarantee.
 
-License: [BSL-1.0](LICENSE).
+License: [MIT](LICENSE).
 
 Assisted by AI; all public APIs, safety claims, documentation and release
 decisions are reviewed and verified by the maintainer.
