@@ -1,0 +1,3 @@
+# Controlled compiler receipts are repository evidence, not runtime inputs.
+/evidence/ export-ignore
+/tools/check_compiler.py export-ignore
