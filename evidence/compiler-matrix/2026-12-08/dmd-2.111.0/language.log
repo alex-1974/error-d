@@ -1,0 +1,3 @@
+$ ["/usr/bin/python3", "/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/probes/issue-1/run.py", "--compiler", "dmd"]
+dmd debug: init and mustuse probes passed
+dmd release: init and mustuse probes passed

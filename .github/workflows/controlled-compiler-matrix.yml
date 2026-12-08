@@ -1,0 +1,57 @@
+name: Controlled compiler matrix
+
+on:
+  pull_request:
+    branches: [main, develop, 'release/**', 'hotfix/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controlled:
+    name: ${{ matrix.compiler }} / DUB 1.40.0 / Linux x86-64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Keep known newer-frontend strict safety failures visible without
+    # weakening the existing baseline checks or the generic Result contract.
+    continue-on-error: ${{ matrix.diagnostic }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: dmd-2.111.0
+            diagnostic: false
+          - compiler: dmd-2.112.1
+            diagnostic: false
+          - compiler: dmd-2.113.0
+            diagnostic: true
+          - compiler: ldc-1.41.0
+            diagnostic: false
+          - compiler: ldc-1.42.0
+            diagnostic: false
+          - compiler: ldc-1.43.0
+            diagnostic: true
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dlang-community/setup-dlang@5d239e99bc553874d9362e7e6aeeac9454b6789f # v2
+        with:
+          compiler: ${{ matrix.compiler }}
+          # Controlled Linux x86-64 only; portability jobs use bundled DUB.
+          dub: '1.40.0'
+      - name: Normal builds, units, public and ownership checks
+        run: |
+          actualDC="${DC:?setup-dlang must provide DC}"
+          python3 tools/check_compiler.py --compiler "$actualDC" \
+            --output "build/compiler-matrix/${{ matrix.compiler }}"
+      - name: Retain compiler identity and check logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: controlled-${{ matrix.compiler }}
+          path: build/compiler-matrix/${{ matrix.compiler }}/
+          if-no-files-found: error
+          retention-days: 30

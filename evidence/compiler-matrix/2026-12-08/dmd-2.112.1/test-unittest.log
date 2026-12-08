@@ -1,0 +1,7 @@
+$ ["/home/alexander/.local/bin/dub-dlang-baseline", "test", "--compiler=/tmp/error-d-toolchain-1x1xl_fr/dmd", "--force"]
+             Generating test runner configuration 'error-d-test-library' for 'library' (library).
+    Starting Performing "unittest" build using /tmp/error-d-toolchain-1x1xl_fr/dmd for x86_64.
+    Building error-d ~master: building configuration [error-d-test-library]
+     Linking error-d-test-library
+     Running error-d-test-library 
+All unit tests have been run successfully.

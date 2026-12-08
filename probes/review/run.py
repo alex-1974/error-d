@@ -6,6 +6,7 @@ import pathlib
 import resource
 import signal
 import subprocess
+import sys
 import tempfile
 
 root=pathlib.Path(__file__).resolve().parents[2]
@@ -38,6 +39,7 @@ with tempfile.TemporaryDirectory(prefix='error-d-review-') as directory:
                     observed='compile rejection: '+expected
                 else:
                     if built.returncode: raise RuntimeError(built.stderr)
+                    if built.stderr: print(built.stderr, end='', file=sys.stderr, flush=True)
                     ran=subprocess.run([str(binary)],cwd=work,capture_output=True,text=True,timeout=10)
                     if scenario in ['destruction','destruction_move'] and not args.baseline:
                         if ran.returncode!=-signal.SIGABRT: raise RuntimeError('destruction did not abort')
