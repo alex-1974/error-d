@@ -1,0 +1,3 @@
+$ ["/home/alexander/.local/bin/dub-dlang-baseline", "build", "--compiler=/tmp/error-d-toolchain-zt2jfkiy/ldc2", "--build=release", "--force"]
+    Starting Performing "release" build using /tmp/error-d-toolchain-zt2jfkiy/ldc2 for x86_64.
+    Building error-d ~master: building configuration [library]

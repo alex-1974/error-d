@@ -1,0 +1,3 @@
+$ ["/usr/bin/python3", "/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/tests/run.py", "--compiler", "dmd"]
+dmd debug: production, negative and fatal-access tests passed
+dmd release: production, negative and fatal-access tests passed

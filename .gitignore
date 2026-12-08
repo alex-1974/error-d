@@ -15,3 +15,7 @@ core
 __pycache__/
 
 /build/
+/error-d-test-library
+
+# Local canonical workspace context (hardlinks, never package content).
+/.workspace/

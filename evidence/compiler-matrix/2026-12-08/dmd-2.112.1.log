@@ -1,0 +1,7 @@
+dmd-2.112.1: build-debug: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/build-debug.log)
+dmd-2.112.1: build-release: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/build-release.log)
+dmd-2.112.1: test-unittest: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/test-unittest.log)
+dmd-2.112.1: public: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/public.log)
+dmd-2.112.1: language: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/language.log)
+dmd-2.112.1: ownership: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/ownership.log)
+dmd-2.112.1: review: PASS (/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/build/strict-controlled/dmd-2.112.1/review.log)

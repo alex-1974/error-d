@@ -1,0 +1,37 @@
+$ ["/usr/bin/python3", "/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/probes/review/run.py", "--compiler", "ldc2"]
+{"revision": "working-tree", "compiler": "ldc2", "mode": "debug", "scenario": "reentrancy", "observed": "live=0 error=9"}
+Traceback (most recent call last):
+  File "/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/probes/review/run.py", line 41, in <module>
+    if built.returncode: raise RuntimeError(built.stderr)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: /home/alexander/Dokumente/ChatGPT/error-compiler-matrix/probes/review/postblit.d(16): Deprecation: `@safe` function `main` calling `success`
+    owner=R.success(Hook(live, () @safe nothrow {
+                   ^
+/tmp/error-d-review-09vvq29q/error_d.d(284):        which calls `this`
+            else return Result(Storage(Good(move(value))));
+                                      ^
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/sumtype.d(368):        and accessing overlapped field `Storage.values_1` with pointers makes it fail to infer `@safe`
+                storage.tupleof[tid] = __ctfe ? value : forward!value;
+                ^
+/home/alexander/Dokumente/ChatGPT/error-compiler-matrix/probes/review/postblit.d(21): Deprecation: `@safe` function `main` calling `this`
+        auto copied=owner;
+             ^
+/tmp/error-d-review-09vvq29q/error_d.d(227):        which calls `copyStorage`
+                storage = copyStorage(other.storage);
+                                     ^
+/tmp/error-d-review-09vvq29q/error_d.d(217):        which calls `match`
+        return source.match!((ref branch) => Out(branch));
+                     ^
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/sumtype.d(1728):        which calls `matchImpl`
+        return matchImpl!(Yes.exhaustive, handlers)(args);
+                                                   ^
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/sumtype.d-mixin-2086(2086):        which calls `(ref Success!(Hook) branch) => (SumType(Storage(Empty(), , ), cast(ubyte)0u))...`
+handler0(args[0].getByIndex!(1)())
+        ^
+/tmp/error-d-review-09vvq29q/error_d.d(217):        which calls `this`
+        return source.match!((ref branch) => Out(branch));
+                                                ^
+/home/alexander/dlang/ldc-1.43.0/bin/../import/std/sumtype.d(368):        and accessing overlapped field `Storage.values_1` with pointers makes it fail to infer `@safe`
+                storage.tupleof[tid] = __ctfe ? value : forward!value;
+                ^
+

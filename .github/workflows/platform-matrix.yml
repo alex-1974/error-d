@@ -37,10 +37,19 @@ jobs:
             compiler: ldc
 
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: dlang-community/setup-dlang@v2
         with:
           compiler: ${{ matrix.compiler }}
-      - run: dub build --compiler=${{ matrix.compiler }}
-      - run: dub test --compiler=${{ matrix.compiler }}
+          # Keep the bundled DUB for portability (workspace TC-0013).
+      - name: Build and test with the installed compiler
+        run: |
+          actualDC="${DC:?setup-dlang must provide DC}"
+          "$actualDC" --version
+          dub --version
+          dub build --compiler="$actualDC"
+          dub test --compiler="$actualDC"

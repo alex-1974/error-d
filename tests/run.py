@@ -5,6 +5,7 @@ import pathlib
 import resource
 import signal
 import subprocess
+import sys
 import tempfile
 
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -17,6 +18,8 @@ def run(command, cwd, *, success=True):
     completed = subprocess.run(command, cwd=cwd, text=True, capture_output=True, timeout=60)
     if success and completed.returncode:
         raise RuntimeError(' '.join(map(str, command)) + '\n' + completed.stdout + completed.stderr)
+    if success and completed.stderr:
+        print(completed.stderr, end='', file=sys.stderr, flush=True)
     return completed
 
 for compiler in args.compiler or ['dmd', 'ldc2']:
